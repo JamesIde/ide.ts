@@ -234,6 +234,9 @@ export interface IThumbnailFields {
   /** Title */
   title?: string | undefined;
 
+  /** Summary */
+  summary?: string | undefined;
+
   /** Location */
   location?: string | undefined;
 

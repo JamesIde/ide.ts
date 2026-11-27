@@ -1,5 +1,12 @@
-import { IEntries, IPhotoCollection, IThumbnail } from "../@types/generated/contentful";
-import { getContentfulEntries, seedContentfulRecords } from "../lib/api/contentful";
+import {
+  IEntries,
+  IPhotoCollection,
+  IThumbnail,
+} from "../@types/generated/contentful";
+import {
+  getContentfulEntries,
+  seedContentfulRecords,
+} from "../lib/api/contentful";
 import Records from "../components/Records/records";
 import PhotoCollection from "../components/PhotoCollection/photoCollection";
 import Helmet from "../components/Navigation/Helmet";
@@ -37,8 +44,8 @@ export default function Home({
       <Helmet title="Home" />
       <Layout>
         {/* <Banner banner={banner} /> */}
-        <Records records={records} displayHeroRecord={true} />
-        <PhotoCollection photos={photos} displayHeroRecord={true} />
+        <Records records={records} displayHeroRecord={false} />
+        {/* <PhotoCollection photos={photos} displayHeroRecord={true} /> */}
       </Layout>
       {/* <Entries entries={entries} /> */}
     </>

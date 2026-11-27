@@ -14,10 +14,14 @@ function RecordThumbnail({ record }: { record: IThumbnail }) {
       </Link>
       <div className="px-6 py-4 max-w-fit mx-auto ">
         <div className="mb-1 max-w-fit mx-auto thumbnail-title text-[1.5rem] text-[#343a40] leading-6 font-semibold text-center hover:text-orange-500">
-          <Link href={`records/${record.fields.slug}`}>{record.fields.title}</Link>
+          <Link href={`records/${record.fields.slug}`}>
+            {record.fields.title}
+          </Link>
         </div>
         <div>
-          <p className="text-center mb-3 mt-2 font-mono">[{record.fields.location}]</p>
+          <p className="text-center mb-3 mt-2 font-mono">
+            [{record.fields.location}]
+          </p>
           <hr className="mb-5" />
           <p className="text-base">{record.fields.description}</p>
           <p className="text-right ">{record.fields.date}</p>
