@@ -1,7 +1,10 @@
 import { IPhotoCollection } from "../../@types/generated/contentful";
 import Helmet from "../../components/Navigation/Helmet";
 import Layout from "../../components/Navigation/Layout";
-import { getPhotoCollectionBySlug, getPhotoCollectionSlugs } from "../../lib/api/contentful";
+import {
+  getPhotoCollectionBySlug,
+  getPhotoCollectionSlugs,
+} from "../../lib/api/contentful";
 import { BLOCKS, MARKS, INLINES } from "@contentful/rich-text-types";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { useState } from "react";
@@ -9,8 +12,12 @@ import { ModalImage } from "../../@types/Modal";
 
 import SafeAreaView from "components/Misc/safeAreaView";
 import CDNImage from "components/Image/CDNImage";
-import Modal from "components/Modal/Modal";
-export default function Collection({ collection }: { collection: IPhotoCollection }) {
+import CDNModal from "components/Modal/CDNModal";
+export default function Collection({
+  collection,
+}: {
+  collection: IPhotoCollection;
+}) {
   const [modal, setModal] = useState(false);
   const [currImage, setImage] = useState<ModalImage>({
     url: "",
@@ -19,7 +26,13 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
     description: undefined,
   });
 
-  const openModal = (e: any, url: string, height: number, width: number, description: string) => {
+  const openModal = (
+    e: any,
+    url: string,
+    height: number,
+    width: number,
+    description: string,
+  ) => {
     e.stopPropagation();
     setModal((showModal) => !showModal);
 
@@ -42,7 +55,9 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
       [MARKS.BOLD]: (text) => <b className="font-bold">{text}</b>,
     },
     renderNode: {
-      [BLOCKS.PARAGRAPH]: (node, children) => <p className="mb-4 mx-auto xl:w-2/5 px-2">{children}</p>,
+      [BLOCKS.PARAGRAPH]: (node, children) => (
+        <p className="mb-4 mx-auto xl:w-2/5 px-2">{children}</p>
+      ),
       [INLINES.HYPERLINK]: (node, children) => (
         <a
           href={node.data.uri}
@@ -80,7 +95,8 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
                   if (
                     (photo.fields.file.details.image?.height >= 4000 &&
                       photo.fields.file.details.image?.width < 6000) ||
-                    (photo.fields.file.details.image?.height >= 3000 && photo.fields.file.details.image?.width < 3000)
+                    (photo.fields.file.details.image?.height >= 3000 &&
+                      photo.fields.file.details.image?.width < 3000)
                   ) {
                     return (
                       <CDNImage
@@ -101,7 +117,7 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
                             `collections/${collection.fields.slug}/${photo.fields.file.fileName}`,
                             1920,
                             1080,
-                            photo.fields.description
+                            photo.fields.description,
                           )
                         }
                       />
@@ -126,7 +142,7 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
                             `collections/${collection.fields.slug}/${photo.fields.file.fileName}`,
                             2560,
                             1440,
-                            photo.fields.description
+                            photo.fields.description,
                           )
                         }
                       />
@@ -134,7 +150,13 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
                   }
                 })}
               </div>
-              {modal && <Modal currImage={currImage} id={collection.sys.id} onClose={closeModal} />}
+              {modal && (
+                <CDNModal
+                  currImage={currImage}
+                  id={collection.sys.id}
+                  onClose={closeModal}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -144,7 +166,9 @@ export default function Collection({ collection }: { collection: IPhotoCollectio
 }
 
 export async function getStaticProps({ params }: { params: { slug: string } }) {
-  const collection: IPhotoCollection = await getPhotoCollectionBySlug(params.slug);
+  const collection: IPhotoCollection = await getPhotoCollectionBySlug(
+    params.slug,
+  );
   return {
     props: {
       collection,

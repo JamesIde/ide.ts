@@ -104,6 +104,33 @@ export interface IEntries extends Entry<IEntriesFields> {
   };
 }
 
+export interface ILandingPageFields {
+  /** landing-page-images */
+  landingPageImages: Asset[];
+
+  /** header */
+  header: string;
+}
+
+/** Landing page images of my website */
+
+export interface ILandingPage extends Entry<ILandingPageFields> {
+  sys: {
+    id: string;
+    type: string;
+    createdAt: string;
+    updatedAt: string;
+    locale: string;
+    contentType: {
+      sys: {
+        id: "landing-page";
+        linkType: "ContentType";
+        type: "Link";
+      };
+    };
+  };
+}
+
 export interface IPhotoCollectionFields {
   /** title */
   title?: string | undefined;
@@ -326,6 +353,7 @@ export interface IThumbnail extends Entry<IThumbnailFields> {
 export type CONTENT_TYPE =
   | "banner"
   | "entries"
+  | "landing-page"
   | "photoCollection"
   | "route"
   | "thumbnail";
@@ -333,6 +361,7 @@ export type CONTENT_TYPE =
 export type IEntry =
   | IBanner
   | IEntries
+  | ILandingPage
   | IPhotoCollection
   | IRoute
   | IThumbnail;

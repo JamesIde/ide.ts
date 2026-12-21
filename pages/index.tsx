@@ -1,14 +1,15 @@
-import { IEntries, IPhotoCollection, IThumbnail } from "../@types/generated/contentful";
-import { getContentfulEntries, seedContentfulRecords } from "../lib/api/contentful";
-import Records from "../components/Records/records";
-import PhotoCollection from "../components/PhotoCollection/photoCollection";
+import { ILandingPage, IThumbnail } from "../@types/generated/contentful";
+import {
+  getContentfulEntries,
+  seedContentfulRecords,
+} from "../lib/api/contentful";
 import Helmet from "../components/Navigation/Helmet";
 import Layout from "components/Navigation/Layout";
+import LandingPage from "components/LandingPage/LandingPage";
 
 export async function getStaticProps() {
-  const cEntries = await getContentfulEntries("entries");
   const cRecords = await getContentfulEntries("thumbnail");
-  const cPhotos = await getContentfulEntries("photoCollection");
+  const cLandingPage = await getContentfulEntries("landing-page");
 
   if (process.env.NODE_ENV === "production") {
     await seedContentfulRecords(cRecords.items as IThumbnail[]);
@@ -16,31 +17,22 @@ export async function getStaticProps() {
 
   return {
     props: {
-      entries: cEntries.items,
-      records: cRecords.items,
-      photos: cPhotos.items,
+      landingPage: (cLandingPage.items[0] as ILandingPage) ?? null,
     },
   };
 }
 
 export default function Home({
-  entries,
-  records,
-  photos,
+  landingPage,
 }: {
-  entries: IEntries[];
-  records: IThumbnail[];
-  photos: IPhotoCollection[];
+  landingPage: ILandingPage | null;
 }) {
   return (
     <>
       <Helmet title="Home" />
       <Layout>
-        {/* <Banner banner={banner} /> */}
-        <Records records={records} displayHeroRecord={true} />
-        <PhotoCollection photos={photos} displayHeroRecord={true} />
+        <LandingPage landingPage={landingPage} />
       </Layout>
-      {/* <Entries entries={entries} /> */}
     </>
   );
 }
