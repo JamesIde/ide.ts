@@ -6,7 +6,7 @@ import { ModalImage } from "../../@types/Modal";
 import { Link } from "react-scroll";
 import Helmet from "../../components/Navigation/Helmet";
 import Layout from "../../components/Navigation/Layout";
-import Modal from "../../components/Modal/Modal";
+import CDNModal from "../../components/Modal/CDNModal";
 import Script from "next/script";
 import ViewCount from "../../components/Views/ViewCount";
 import Mapbox from "components/Mapbox/Mapbox";
@@ -210,7 +210,7 @@ export default function Record({ record }: { record: IThumbnail }) {
           </Link>
 
           {modal && (
-            <Modal
+            <CDNModal
               currImage={currImage}
               id={record.sys.id}
               onClose={closeModal}
